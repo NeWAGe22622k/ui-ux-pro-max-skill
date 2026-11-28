@@ -75,7 +75,7 @@ require __DIR__ . '/includes/header.php';
     <div class="section-head">
       <div>
         <p class="eyebrow">Who we serve</p>
-        <h2 class="h2 h2-wide">Different priorities.<br><span class="accent">One thoughtful approach.</span></h2>
+        <h2 class="h2 h2-wide">Different priorities.<br>One thoughtful approach.</h2>
         <p class="lead section-sub">Every property has people behind it. We listen, understand and tailor our approach.</p>
       </div>
       <a class="link-arrow" href="services.php">Our approach <?= icon('arrow-right', 16) ?></a>

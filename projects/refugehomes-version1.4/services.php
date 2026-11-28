@@ -103,14 +103,15 @@ $others = array_slice($services, 1);
 <!-- Flagship: guaranteed rent -->
 <section class="flagship" id="<?= $gr['id'] ?>">
   <div class="container">
+   <div class="panel">
     <div class="flagship-top">
       <div class="reveal">
         <p class="eyebrow">01 &middot; For landlords</p>
         <h2 class="h2"><?= $gr['title'] ?></h2>
         <p class="prose lead"><?= h($gr['intro']) ?></p>
         <div class="btn-row">
-          <a class="btn btn-light" href="<?= $gr['cta'][0] ?>"><?= h($gr['cta'][1]) ?> <?= icon('arrow-right', 18) ?></a>
-          <a class="btn btn-outline-light" href="<?= h(tel($s['phone'])) ?>"><?= icon('phone', 18) ?> <?= h($s['phone']) ?></a>
+          <a class="btn btn-primary" href="<?= $gr['cta'][0] ?>"><?= h($gr['cta'][1]) ?> <?= icon('arrow-right', 16) ?></a>
+          <a class="btn btn-outline" href="<?= h(tel($s['phone'])) ?>"><?= icon('phone', 16) ?> <?= h($s['phone']) ?></a>
         </div>
       </div>
       <div class="flagship-media reveal">
@@ -147,6 +148,7 @@ $others = array_slice($services, 1);
       </ul>
     </div>
     <p class="flag-note reveal">Rent and term are agreed for each property. Ask us for a no-obligation offer.</p>
+   </div>
   </div>
 </section>
 

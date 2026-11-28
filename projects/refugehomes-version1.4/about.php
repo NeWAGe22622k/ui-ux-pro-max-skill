@@ -35,10 +35,12 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<section class="section section-white mission">
-  <div class="container reveal">
-    <p class="eyebrow">Our mission</p>
-    <blockquote>To make property decisions <em>simpler and safer</em> for homeowners, landlords and investors across the UK.</blockquote>
+<section class="section mission">
+  <div class="container">
+    <div class="reveal">
+      <p class="eyebrow">Our mission</p>
+      <blockquote>To make property decisions <em>simpler and safer</em> for homeowners, landlords and investors across the UK.</blockquote>
+    </div>
   </div>
 </section>
 
@@ -97,5 +99,6 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
+<?php $ctaPhoto = ['photos/sales', 'A detached family home with a lawn and gravel drive']; ?>
 <?php require __DIR__ . '/includes/cta.php'; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>

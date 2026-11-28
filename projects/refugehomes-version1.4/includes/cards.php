@@ -26,12 +26,17 @@ function property_card(array $p, bool $photoOnly = false): void
         </button>
       <?php endif; ?>
       <div class="card-body">
-        <p class="card-kicker"><span class="tag"><?= $isFlip ? 'Refurbishment' : 'Managed' ?></span><?= h($p['location'] ?? '') ?></p>
-        <h3 class="card-title"><?= h($p['title'] ?? '') ?></h3>
+        <div class="card-row">
+          <h3 class="card-title"><?= h($p['title'] ?? '') ?></h3>
+          <span class="tag"><?= $isFlip ? 'Refurbishment' : 'Managed' ?></span>
+        </div>
+        <?php if (!empty($p['location'])): ?><p class="card-location"><?= icon('map-pin', 14) ?> <?= h($p['location']) ?></p><?php endif; ?>
         <?php if (!empty($p['summary'])): ?><p class="card-text"><?= h($p['summary']) ?></p><?php endif; ?>
-        <button type="button" class="link-arrow" data-open-gallery>
-          <?= $isFlip ? 'See before &amp; after' : 'View photos' ?> <span class="muted">(<?= (int) $count ?>)</span> <?= icon('arrow-right', 16) ?>
-        </button>
+        <div class="card-foot">
+          <button type="button" class="link-arrow" data-open-gallery>
+            <?= $isFlip ? 'See before &amp; after' : 'View photos' ?> <span class="muted">(<?= (int) $count ?>)</span> <?= icon('arrow-right', 16) ?>
+          </button>
+        </div>
       </div>
     </article>
     <?php
@@ -69,15 +74,19 @@ function rental_card(array $r): void
         <span class="status <?= $let ? 'status-let' : 'status-available' ?>"><?= $let ? 'Let agreed' : 'Available' ?></span>
       </button>
       <div class="card-body">
-        <p class="price"><?= h($d['price']) ?> <span>pcm</span></p>
-        <h3 class="card-title"><?= h($d['title']) ?></h3>
-        <p class="card-location"><?= icon('map-pin', 15) ?> <?= h($d['location']) ?></p>
+        <div class="card-row">
+          <h3 class="card-title"><?= h($d['title']) ?></h3>
+          <p class="price"><?= h($d['price']) ?> <span>pcm</span></p>
+        </div>
+        <p class="card-location"><?= icon('map-pin', 14) ?> <?= h($d['location']) ?></p>
         <ul class="facts">
           <?php if ($d['bedrooms']): ?><li><?= icon('bed', 16) ?> <?= $d['bedrooms'] ?> bed<?= $d['bedrooms'] > 1 ? 's' : '' ?></li><?php endif; ?>
           <?php if ($d['bathrooms']): ?><li><?= icon('bath', 16) ?> <?= $d['bathrooms'] ?> bath<?= $d['bathrooms'] > 1 ? 's' : '' ?></li><?php endif; ?>
           <?php if ($d['property_type']): ?><li><?= icon('home', 16) ?> <?= h($d['property_type']) ?></li><?php endif; ?>
         </ul>
-        <button type="button" class="link-arrow" data-open-rental>View details <?= icon('arrow-right', 16) ?></button>
+        <div class="card-foot">
+          <button type="button" class="link-arrow" data-open-rental>View details <?= icon('arrow-right', 16) ?></button>
+        </div>
       </div>
     </article>
     <?php

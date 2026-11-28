@@ -32,8 +32,8 @@ $fullTitle = $title ? $title . ' | ' . $s['company'] : $s['company'] . ' | ' . $
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=9">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=10">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-<?= h($active ?: 'default') ?><?= $active !== 'contact' ? ' has-mobile-bar' : '' ?>">
@@ -60,7 +60,7 @@ $fullTitle = $title ? $title . ' | ' . $s['company'] : $s['company'] . ' | ' . $
       </div>
     </nav>
 
-    <a class="btn btn-primary btn-sm header-cta" href="contact.php">Contact us</a>
+    <a class="btn btn-outline btn-sm header-cta" href="contact.php">Contact us <?= icon('arrow-up-right', 15) ?></a>
 
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
       <span class="sr-only">Menu</span>

@@ -23,27 +23,22 @@ require __DIR__ . '/includes/header.php';
       <div class="hero-copy reveal">
         <p class="eyebrow">Refugehomes Ltd &middot; Built on trust</p>
         <h1 class="display">Homes built<br>on <em>trust.</em></h1>
-      </div>
-      <div class="hero-aside reveal">
-        <p class="lead">We work with landlords and investors to create and manage quality homes that meet residents' needs while supporting their property and investment goals.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="contact.php?enquiry=Partnering%20with%20Refuge%20Homes">Partner with us <?= icon('arrow-right', 18) ?></a>
+        <div class="btn-row hero-actions">
+          <a class="btn btn-primary" href="contact.php?enquiry=Partnering%20with%20Refuge%20Homes">Partner with us <?= icon('arrow-right', 16) ?></a>
           <a class="btn btn-outline" href="rentals.php">Find your next home</a>
         </div>
       </div>
+      <p class="hero-aside reveal">We work with landlords and investors to create and manage quality homes that meet residents' needs while supporting their property and investment goals.</p>
     </div>
-  </div>
-  <div class="container">
     <figure class="hero-media reveal">
       <img <?= img_attrs('assets/img/photos/hero.jpg', '(max-width: 1340px) 100vw, 1240px') ?> alt="A row of white stucco terraced houses on a tree-lined street" width="1500" height="844" fetchpriority="high">
     </figure>
     <?php if ($heroStats): ?>
-      <ul class="hero-strip hero-stats" aria-label="Refuge Homes in numbers">
+      <ul class="stats" aria-label="Refuge Homes in numbers">
         <?php foreach ($heroStats as $i => [$value, $label]): ?>
-          <li>
-            <span class="stat-num">0<?= $i + 1 ?></span>
-            <strong class="stat-value"><?= h($value) ?></strong>
+          <li class="stat reveal">
             <span class="stat-label"><?= h($label) ?></span>
+            <strong class="stat-value"><?= h($value) ?></strong>
           </li>
         <?php endforeach; ?>
       </ul>
@@ -70,31 +65,48 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- Who we serve -->
-<section class="section section-white">
+<section class="section">
   <div class="container">
     <div class="section-head">
       <div>
         <p class="eyebrow">Who we serve</p>
         <h2 class="h2 h2-wide">Different priorities.<br><span class="accent">One thoughtful approach.</span></h2>
-        <p class="lead section-sub">Every property has people behind it. We listen, understand and tailor our approach.</p>
       </div>
-      <a class="link-arrow" href="services.php">Our approach <?= icon('arrow-right', 16) ?></a>
+      <div class="section-aside">
+        <p>Every property has people behind it. We listen, understand and tailor our approach.</p>
+        <a class="link-arrow" href="services.php">Our approach <?= icon('arrow-right', 16) ?></a>
+      </div>
     </div>
-    <div class="service-list">
-      <?php
-      $serve = [
-          ['rentals.php', 'Residents', 'Quality homes, respectful management and a rental experience built around comfort and care.'],
-          ['services.php#guaranteed-rent', 'Landlords', 'Predictable guaranteed income and responsible management shaped around your property goals.'],
-          ['services.php#investment', 'Investors', 'Thoughtful opportunities to acquire, improve and create lasting value through residential property.'],
-      ];
-      foreach ($serve as $i => [$href, $name, $line]): ?>
-        <a class="service-row reveal" href="<?= $href ?>">
-          <span class="service-num">0<?= $i + 1 ?></span>
-          <h3 class="h3"><?= $name ?></h3>
-          <p><?= $line ?></p>
-          <span class="icon-btn" aria-hidden="true"><?= icon('arrow-up-right', 18) ?></span>
-        </a>
-      <?php endforeach; ?>
+    <?php
+    $serve = [
+        ['rentals.php', 'Residents', 'Quality homes, respectful management and a rental experience built around comfort and care.', 'Find your next home', 'photos/lettings', 'A bright open-plan living room and kitchen'],
+        ['services.php#guaranteed-rent', 'Landlords', 'Predictable guaranteed income and responsible management shaped around your property goals.', 'Guaranteed rent', 'photos/guaranteed-rent', 'A landlord relaxing at home, checking his phone'],
+        ['services.php#investment', 'Investors', 'Thoughtful opportunities to acquire, improve and create lasting value through residential property.', 'Investment &amp; refurbishment', 'photos/investment', 'Tradespeople fitting a new floor during a refurbishment'],
+    ];
+    ?>
+    <div class="offer reveal" data-tabs>
+      <div class="offer-card">
+        <div class="offer-panels">
+          <?php foreach ($serve as $i => [$href, $name, $line, $cta]): ?>
+            <div class="offer-item<?= $i === 0 ? ' is-active' : '' ?>" id="serve-<?= $i ?>" role="tabpanel" aria-labelledby="serve-tab-<?= $i ?>" data-tab-panel>
+              <span class="offer-num">0<?= $i + 1 ?></span>
+              <h3 class="offer-title"><?= $name ?></h3>
+              <p><?= $line ?></p>
+              <a class="btn btn-primary btn-sm" href="<?= $href ?>"><?= $cta ?> <?= icon('arrow-right', 15) ?></a>
+            </div>
+          <?php endforeach; ?>
+        </div>
+        <div class="offer-tabs" role="tablist" aria-label="Who we serve">
+          <?php foreach ($serve as $i => [, $name]): ?>
+            <button type="button" role="tab" id="serve-tab-<?= $i ?>" aria-controls="serve-<?= $i ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>" data-tab><span>0<?= $i + 1 ?></span> <?= $name ?></button>
+          <?php endforeach; ?>
+        </div>
+      </div>
+      <div class="offer-media">
+        <?php foreach ($serve as $i => [, , , , $img, $alt]): ?>
+          <img class="<?= $i === 0 ? 'is-active' : '' ?>" data-tab-img <?= img_attrs('assets/img/' . $img . '.jpg', '(max-width: 900px) 100vw, 760px') ?> alt="<?= h($alt) ?>" width="1800" height="1013" loading="lazy">
+        <?php endforeach; ?>
+      </div>
     </div>
   </div>
 </section>
@@ -107,9 +119,11 @@ require __DIR__ . '/includes/header.php';
       <div>
         <p class="eyebrow">What we've achieved</p>
         <h2 class="h2 h2-wide">Real homes. Real people.<br>Lasting impact.</h2>
-        <p class="lead section-sub">Selected properties, partnerships and improvements that reflect the homes we create and the value we build.</p>
       </div>
-      <a class="link-arrow" href="properties.php">View full portfolio <?= icon('arrow-right', 16) ?></a>
+      <div class="section-aside">
+        <p>Selected properties, partnerships and improvements that reflect the homes we create and the value we build.</p>
+        <a class="link-arrow" href="properties.php">View full portfolio <?= icon('arrow-right', 16) ?></a>
+      </div>
     </div>
     <div class="grid grid-3">
       <?php foreach ($featured as $p) property_card($p, true); ?>
@@ -119,7 +133,7 @@ require __DIR__ . '/includes/header.php';
 <?php endif; ?>
 
 <!-- Client stories -->
-<section class="section section-white">
+<section class="section">
   <div class="container">
     <div class="section-head">
       <div>

@@ -67,7 +67,7 @@
   /* ---------- Homepage numbers count up from 0 when they come into view ----------
      The real figure stays in the page for search engines and screen readers;
      only the visible digits animate. Works with "150+", "£10m+", "1,200" etc. */
-  var counters = document.querySelectorAll('.stat-value, .impact-value');
+  var counters = document.querySelectorAll('.stat-value');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (counters.length && 'IntersectionObserver' in window && !still) {
     var countUp = function (el) {
@@ -106,6 +106,36 @@
       countIO.observe(el);
     });
   }
+
+  /* ---------- Tabbed panel (homepage "Who we serve") ----------
+     Without JavaScript every panel simply shows, one after another. */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tabs]'), function (box) {
+    var tabs = box.querySelectorAll('[data-tab]');
+    var panels = box.querySelectorAll('[data-tab-panel]');
+    var imgs = box.querySelectorAll('[data-tab-img]');
+    var show = function (n, focus) {
+      for (var i = 0; i < tabs.length; i++) {
+        var on = i === n;
+        tabs[i].setAttribute('aria-selected', String(on));
+        tabs[i].tabIndex = on ? 0 : -1;
+        if (panels[i]) panels[i].classList.toggle('is-active', on);
+        if (imgs[i]) imgs[i].classList.toggle('is-active', on);
+      }
+      if (focus) tabs[n].focus();
+    };
+    Array.prototype.forEach.call(tabs, function (tab, i) {
+      tab.addEventListener('click', function () { show(i); });
+      tab.addEventListener('keydown', function (e) {
+        var k = e.key, n = null;
+        if (k === 'ArrowRight' || k === 'ArrowDown') n = (i + 1) % tabs.length;
+        if (k === 'ArrowLeft' || k === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+        if (k === 'Home') n = 0;
+        if (k === 'End') n = tabs.length - 1;
+        if (n !== null) { e.preventDefault(); show(n, true); }
+      });
+    });
+    show(0);
+  });
 
   // Reveal on scroll
   var items = document.querySelectorAll('.reveal');

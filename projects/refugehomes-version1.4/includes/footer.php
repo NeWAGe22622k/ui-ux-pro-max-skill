@@ -5,7 +5,7 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="assets/img/logo-white.png" alt="<?= h($s['company']) ?>" width="201" height="76" loading="lazy">
+        <img src="assets/img/logo.png" alt="<?= h($s['company']) ?>" width="402" height="151" loading="lazy">
         <p>A UK property company offering guaranteed rent, lettings, sales and refurbishment for homeowners, landlords and investors.</p>
         <?php if ($links = social_links()): ?>
           <ul class="social" aria-label="Social media">
@@ -69,7 +69,7 @@
 </nav>
 <?php endif; ?>
 
-<script src="assets/js/main.js?v=4" defer></script>
+<script src="assets/js/main.js?v=5" defer></script>
 <?php if (!empty($withListings)): ?>
 <script src="assets/js/listings.js?v=2" defer></script>
 <?php endif; ?>

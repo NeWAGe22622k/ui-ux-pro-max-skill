@@ -114,7 +114,7 @@ Two complete, separate versions of the site live side by side in this repository
 | **version1.1** | `projects/refugehomes-version1.1/` | The site as deployed live in October 2026, with the original Services page (four alternating image/text blocks). |
 | **version1.2** | `projects/refugehomes-version1.2/` | Same site with the redesigned Services page: service index, guaranteed-rent flagship section with "How it works", condition tags, numbered service list, linked audience tiles. |
 | **version1.3** | `projects/refugehomes-version1.3/` | version1.2 with the homepage updated from the "Website Update" brief: new hero text, buttons and numbers strip; Why We Exist; Who We Serve; Real homes. Real people. Lasting impact.; new client stories. Rentals moved off the homepage. Homepage numbers are editable in Admin → Site details. |
-| **version1.4** | `projects/refugehomes-version1.4/` | Starts as an exact copy of version1.3 (homepage without Our Impact, shorter Why We Exist). Used for the next round of design changes so they can be compared with version1.3. |
+| **version1.4** | `projects/refugehomes-version1.4/` | version1.3 with a new look across every page (same pages, wording, photos and green): one clean sans-serif font (Geist), white cards on a soft background, a text-first homepage hero with the photo underneath and the numbers as tiles, a tabbed "Who we serve" panel, simpler listing cards, a light Services panel, a photo call-to-action card and a light footer. |
 
 Both versions include the same mobile optimisations (phone-sized photo copies, 44px tap targets, quick-contact bar, swipeable filters, touch-friendly before/after slider, pinned pop-up title and Enquire button, phone-friendly admin with a pinned Save button).
 

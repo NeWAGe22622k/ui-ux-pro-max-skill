@@ -207,8 +207,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px 64px; align-items: start; }
 .hero-actions { margin-top: 32px; }
 .hero-aside { margin: 0; justify-self: end; max-width: 34ch; padding-top: 34px; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+/* Full width, edge to edge; height grows with the screen but stays in proportion */
 .hero-media { margin-top: clamp(36px, 5vw, 64px); }
-.hero-media img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--radius-lg); background: var(--sand); }
+.hero-media img { width: 100%; height: clamp(300px, 44vw, 760px); object-fit: cover; background: var(--sand); }
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
   .hero-aside { justify-self: start; padding-top: 0; font-size: 15px; }
@@ -216,7 +217,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero-copy .eyebrow { order: 1; } .hero-copy .display { order: 2; }
   .hero-aside { order: 3; }
   .hero-actions { order: 4; margin-top: 4px; }
-  .hero-media img { aspect-ratio: 4 / 3; }
 }
 
 /* Numbers: four white tiles */

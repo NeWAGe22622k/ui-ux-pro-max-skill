@@ -30,9 +30,11 @@ require __DIR__ . '/includes/header.php';
       </div>
       <p class="hero-aside reveal">We work with landlords and investors to create and manage quality homes that meet residents' needs while supporting their property and investment goals.</p>
     </div>
-    <figure class="hero-media reveal">
-      <img <?= img_attrs('assets/img/photos/hero.jpg', '(max-width: 1340px) 100vw, 1240px') ?> alt="A row of white stucco terraced houses on a tree-lined street" width="1500" height="844" fetchpriority="high">
-    </figure>
+  </div>
+  <figure class="hero-media reveal">
+    <img <?= img_attrs('assets/img/photos/hero.jpg', '100vw') ?> alt="A row of white stucco terraced houses on a tree-lined street" width="1500" height="844" fetchpriority="high">
+  </figure>
+  <div class="container">
     <?php if ($heroStats): ?>
       <ul class="stats" aria-label="Refuge Homes in numbers">
         <?php foreach ($heroStats as $i => [$value, $label]): ?>

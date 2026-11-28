@@ -370,7 +370,7 @@ button.card-media:hover img { transform: scale(1.04); }
 /* ---------- Testimonials ---------- */
 .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
 .quote { display: flex; flex-direction: column; gap: 24px; padding-top: 28px; border-top: 1px solid var(--line); }
-.quote blockquote { margin: 0; font-family: var(--font-display); font-size: 1.45rem; line-height: 1.35; font-style: italic; color: var(--ink); }
+.quote blockquote { margin: 0; font-family: var(--font-display); font-size: 1.45rem; line-height: 1.35; color: var(--ink); }
 .quote figcaption { font-size: 14px; color: var(--ink-2); }
 .quote figcaption strong { color: var(--ink); font-weight: 600; }
 @media (max-width: 900px) { .quotes { grid-template-columns: 1fr; gap: 32px; } }

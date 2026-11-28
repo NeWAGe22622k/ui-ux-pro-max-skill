@@ -82,7 +82,7 @@ $others = array_slice($services, 1);
     <div class="page-hero-split">
       <div class="reveal">
         <p class="eyebrow">Services</p>
-        <h1 class="h1">Property services, delivered with <em>precision.</em></h1>
+        <h1 class="h1">Property services, delivered with precision.</h1>
       </div>
       <p class="lead reveal">Four ways we help homeowners, landlords and investors. Choose a service to jump straight to it.</p>
     </div>
@@ -155,7 +155,7 @@ $others = array_slice($services, 1);
   <div class="container split">
     <div class="reveal">
       <p class="eyebrow">Any property, any condition</p>
-      <h2 class="h2">We work with properties in <em>any condition.</em></h2>
+      <h2 class="h2">We work with properties in any condition.</h2>
     </div>
     <div class="reveal">
       <ul class="conditions" aria-label="Property conditions we work with">

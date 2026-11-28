@@ -19,7 +19,7 @@ require __DIR__ . '/includes/header.php';
   <div class="container page-hero-split">
     <div class="reveal">
       <p class="eyebrow">Rentals</p>
-      <h1 class="h1">Homes to <em>rent.</em></h1>
+      <h1 class="h1">Homes to rent.</h1>
     </div>
     <div class="reveal">
       <p class="lead">Quality, well-managed homes in well-connected locations. Select a home for full details, photos and links to where it is advertised.</p>

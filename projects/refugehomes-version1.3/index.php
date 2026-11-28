@@ -56,7 +56,7 @@ require __DIR__ . '/includes/header.php';
   <div class="container split">
     <div class="reveal">
       <p class="eyebrow">Why we exist</p>
-      <h2 class="h2">More Than Properties.<br><em>It's About People.</em></h2>
+      <h2 class="h2">More Than Properties.<br>It's About People.</h2>
     </div>
     <div class="reveal">
       <p class="why-lead">Everyone deserves a comfortable, decent place to call home.</p>

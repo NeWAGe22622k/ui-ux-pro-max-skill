@@ -20,7 +20,7 @@ require __DIR__ . '/includes/header.php';
   <div class="container page-hero-split">
     <div class="reveal">
       <p class="eyebrow">Our properties</p>
-      <h1 class="h1">Homes we manage &amp; <em>transform.</em></h1>
+      <h1 class="h1">Homes we manage &amp; transform.</h1>
     </div>
     <p class="lead reveal">A selection of the properties in our care, and the refurbishment projects we have taken from tired to transformed. Select any property to see the full set of photos.</p>
   </div>

@@ -17,6 +17,8 @@
   --sand: #eae8e2;           /* image placeholders, subtle fills */
   --line: #e4e2dc;
   --dark: #151a16;
+  --footer: #10291a;         /* deep green footer panel */
+  --footer-accent: #9fcfac;  /* light green for icons and hovers on the footer */
 
   --font: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font);
@@ -126,9 +128,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* ---------- Header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(243, 242, 238, .9);
-  backdrop-filter: saturate(1.4) blur(12px);
-  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  background: var(--bg);   /* solid, so the dark footer never shows through it */
   border-bottom: 1px solid transparent;
   transition: border-color .3s;
 }
@@ -163,7 +163,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .nav-open .nav-toggle-bars span:last-child { transform: translateY(-4.25px) rotate(-45deg); }
   /* The blur effect on the header would trap the fixed-position drawer inside the
      header on phones, so the header uses a solid background here instead. */
-  .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(243, 242, 238, .98); }
+  .site-header { background: var(--bg); }
 
   /* Side drawer: slides in from the right over a dimmed page */
   .nav-backdrop {
@@ -546,27 +546,29 @@ a.tile-link:hover .tile-go .icon { transform: translateX(2px); }
 .legal p, .legal li { color: var(--ink-2); }
 .legal ul { list-style: disc; padding-left: 20px; margin-bottom: 1em; }
 
-/* ---------- Footer: light and minimal ---------- */
-.site-footer { color: var(--ink-2); font-size: 14px; }
-.site-footer > .container { padding-top: 0; }
-.footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1.1fr 1.4fr; gap: 40px; padding: clamp(40px, 5vw, 64px) 0 40px; border-top: 1px solid var(--line); }
-.footer-brand img { height: 40px; width: auto; margin-bottom: 18px; }
+/* ---------- Footer: a deep green panel, set apart from the page ---------- */
+.site-footer {
+  margin: clamp(8px, 1.2vw, 16px); margin-top: 0; border-radius: 24px;
+  background: var(--footer); color: rgba(255,255,255,.66); font-size: 14px;
+}
+.footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1.1fr 1.4fr; gap: 40px; padding: clamp(48px, 6vw, 80px) 0 48px; }
+.footer-brand img { height: 44px; width: auto; margin-bottom: 20px; }
 .footer-brand p { max-width: 34ch; }
-.footer-heading { font: 500 13px/1.4 var(--font); color: var(--ink-3); margin-bottom: 14px; }
-.footer-col ul { display: grid; gap: 8px; }
-.site-footer a { color: var(--ink); text-decoration: none; transition: color .2s; }
-.site-footer a:hover { color: var(--brand); }
+.footer-heading { font: 500 13px/1.4 var(--font); color: rgba(255,255,255,.45); margin-bottom: 16px; }
+.footer-col ul { display: grid; gap: 10px; }
+.site-footer a { color: #fff; text-decoration: none; transition: color .2s; }
+.site-footer a:hover { color: var(--footer-accent); }
 .footer-contact li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; }
-.footer-contact .icon { margin-top: 3px; color: var(--brand); }
-.social { display: flex; gap: 8px; margin-top: 22px; }
-.social a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-.social a:hover { border-color: var(--ink); color: var(--ink); }
-.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 20px 0 28px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+.footer-contact .icon { margin-top: 3px; color: var(--footer-accent); }
+.social { display: flex; gap: 8px; margin-top: 24px; }
+.social a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.16); border-radius: var(--radius); }
+.social a:hover { background: #fff; border-color: #fff; color: var(--footer); }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 22px 0 28px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; color: rgba(255,255,255,.45); }
 .footer-bottom p { margin: 0; }
 .footer-bottom ul { display: flex; gap: 20px; }
-.footer-bottom a { color: var(--ink-3); }
+.footer-bottom a { color: rgba(255,255,255,.6); }
 @media (max-width: 1000px) { .footer-top { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .footer-top { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 560px) { .footer-top { grid-template-columns: 1fr; gap: 28px; } .site-footer { border-radius: 18px; } }
 
 /* ---------- Modal + gallery ---------- */
 .modal {

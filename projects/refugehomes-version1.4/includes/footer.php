@@ -5,7 +5,7 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="assets/img/logo.png" alt="<?= h($s['company']) ?>" width="402" height="151" loading="lazy">
+        <img src="assets/img/logo-white.png" alt="<?= h($s['company']) ?>" width="402" height="151" loading="lazy">
         <p>A UK property company offering guaranteed rent, lettings, sales and refurbishment for homeowners, landlords and investors.</p>
         <?php if ($links = social_links()): ?>
           <ul class="social" aria-label="Social media">

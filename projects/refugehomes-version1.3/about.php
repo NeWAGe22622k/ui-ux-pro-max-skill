@@ -12,7 +12,7 @@ require __DIR__ . '/includes/header.php';
   <div class="container page-hero-split">
     <div class="reveal">
       <p class="eyebrow">About us</p>
-      <h1 class="h1">Built on trust. Focused on results.</h1>
+      <h1 class="h1">Built on trust. Focused on <span class="accent">results.</span></h1>
     </div>
     <p class="lead reveal">Refugehomes brings a modern, disciplined approach to property: grounded in honest advice, informed strategy and outcomes you can measure.</p>
   </div>
@@ -38,7 +38,7 @@ require __DIR__ . '/includes/header.php';
 <section class="section section-white mission">
   <div class="container reveal">
     <p class="eyebrow">Our mission</p>
-    <blockquote>To make property decisions simpler and safer for homeowners, landlords and investors across the UK.</blockquote>
+    <blockquote>To make property decisions <span class="accent">simpler and safer</span> for homeowners, landlords and investors across the UK.</blockquote>
   </div>
 </section>
 

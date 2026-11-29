@@ -66,7 +66,7 @@ require __DIR__ . '/includes/header.php';
   <div class="container page-hero-split">
     <div class="reveal">
       <p class="eyebrow">Contact</p>
-      <h1 class="h1">Let's talk about your property.</h1>
+      <h1 class="h1">Let's talk about your <span class="accent">property.</span></h1>
     </div>
     <p class="lead reveal">Whether you are letting, selling, renting or investing, we would welcome the chance to help. Send a message and we will reply within one working day.</p>
   </div>

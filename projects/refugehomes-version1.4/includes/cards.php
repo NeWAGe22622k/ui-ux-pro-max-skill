@@ -44,7 +44,11 @@ function property_card(array $p, bool $photoOnly = false): void
 
 function rental_payload(array $r): array
 {
-    return img_maps($r['images'] ?? []) + [
+    $r = hmo_sync($r); // house shares: price and status follow the rooms
+    $hmo = is_hmo($r);
+    return img_maps($r['images'] ?? []) + ($hmo ? hmo_summary($r) : ['total' => 0, 'vacant' => 0, 'from' => 0]) + [
+        'hmo'            => $hmo,
+        'rooms'          => $hmo ? array_map(fn($x) => $x + ['rent' => $x['rent_pcm'] ? money($x['rent_pcm']) : ''], hmo_rooms($r)) : [],
         'id'             => $r['id'] ?? '',
         'title'          => $r['title'] ?? '',
         'location'       => $r['location'] ?? '',
@@ -67,20 +71,24 @@ function rental_card(array $r): void
 {
     $d = rental_payload($r);
     $let = $d['status'] === 'let';
+    $statusLabel = $d['hmo']
+        ? ($d['vacant'] ? $d['vacant'] . ' of ' . $d['total'] . ' rooms available' : 'Fully let')
+        : ($let ? 'Let agreed' : 'Available');
     ?>
     <article class="card rental-card reveal<?= $let ? ' is-let' : '' ?>" id="home-<?= h($d['id']) ?>" data-payload="<?= json_attr($d) ?>">
       <button type="button" class="card-media" data-open-rental aria-label="View details of <?= h($d['title']) ?>">
         <img <?= img_attrs(cover($r), '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px') ?> alt="<?= h($d['title']) ?>" loading="lazy" decoding="async">
-        <span class="status <?= $let ? 'status-let' : 'status-available' ?>"><?= $let ? 'Let agreed' : 'Available' ?></span>
+        <span class="status <?= $let ? 'status-let' : 'status-available' ?>"><?= h($statusLabel) ?></span>
       </button>
       <div class="card-body">
         <div class="card-row">
           <h3 class="card-title"><?= h($d['title']) ?></h3>
-          <p class="price"><?= h($d['price']) ?> <span>pcm</span></p>
+          <p class="price"><?php if ($d['hmo']): ?><span>from</span> <?php endif; ?><?= h($d['price']) ?> <span>pcm</span></p>
         </div>
         <p class="card-location"><?= icon('map-pin', 14) ?> <?= h($d['location']) ?></p>
         <ul class="facts">
-          <?php if ($d['bedrooms']): ?><li><?= icon('bed', 16) ?> <?= $d['bedrooms'] ?> bed<?= $d['bedrooms'] > 1 ? 's' : '' ?></li><?php endif; ?>
+          <?php if ($d['hmo']): ?><li><?= icon('bed', 16) ?> <?= $d['total'] ?> room<?= $d['total'] > 1 ? 's' : '' ?></li>
+          <?php elseif ($d['bedrooms']): ?><li><?= icon('bed', 16) ?> <?= $d['bedrooms'] ?> bed<?= $d['bedrooms'] > 1 ? 's' : '' ?></li><?php endif; ?>
           <?php if ($d['bathrooms']): ?><li><?= icon('bath', 16) ?> <?= $d['bathrooms'] ?> bath<?= $d['bathrooms'] > 1 ? 's' : '' ?></li><?php endif; ?>
           <?php if ($d['property_type']): ?><li><?= icon('home', 16) ?> <?= h($d['property_type']) ?></li><?php endif; ?>
         </ul>
@@ -145,6 +153,10 @@ function listing_modals(): void
             <p class="price price-lg" data-r-price></p>
             <span class="status" data-r-status></span>
             <dl class="spec" data-r-spec></dl>
+            <div data-r-rooms-wrap hidden>
+              <h3 class="mini-heading">Rooms</h3>
+              <ul class="rooms" data-r-rooms></ul>
+            </div>
             <div class="prose" data-r-desc></div>
             <div data-r-features-wrap>
               <h3 class="mini-heading">Features</h3>

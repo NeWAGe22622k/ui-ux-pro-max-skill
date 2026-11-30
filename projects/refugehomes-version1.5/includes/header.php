@@ -33,7 +33,7 @@ $fullTitle = $title ? $title . ' | ' . $s['company'] : $s['company'] . ' | ' . $
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20">
+  <link rel="stylesheet" href="assets/css/style.css?v=21">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-<?= h($active ?: 'default') ?><?= $active !== 'contact' ? ' has-mobile-bar' : '' ?>">

@@ -11,11 +11,99 @@
         "available_from": "Available now",
         "deposit": "£1,673",
         "description": "Sample listing. A bright, freshly decorated two-bedroom home close to the town centre, schools and the station.\n\nReplace or delete this listing in the admin panel.",
-        "features": ["Newly fitted kitchen", "Private rear garden", "Gas central heating", "Off-street parking", "EPC rating C"],
-        "images": ["assets/img/placeholder/rental-1.jpg", "assets/img/placeholder/rental-2.jpg", "assets/img/placeholder/rental-3.jpg", "assets/img/placeholder/rental-5.jpg"],
+        "features": [
+            "Newly fitted kitchen",
+            "Private rear garden",
+            "Gas central heating",
+            "Off-street parking",
+            "EPC rating C"
+        ],
+        "images": [
+            "assets/img/placeholder/rental-1.jpg",
+            "assets/img/placeholder/rental-2.jpg",
+            "assets/img/placeholder/rental-3.jpg",
+            "assets/img/placeholder/rental-5.jpg"
+        ],
         "links": [
-            {"platform": "Rightmove", "url": "https://www.rightmove.co.uk/"},
-            {"platform": "Zoopla", "url": "https://www.zoopla.co.uk/"}
+            {
+                "platform": "Rightmove",
+                "url": "https://www.rightmove.co.uk/"
+            },
+            {
+                "platform": "Zoopla",
+                "url": "https://www.zoopla.co.uk/"
+            }
+        ],
+        "status": "available",
+        "published": true
+    },
+    {
+        "id": "sample-house-share-harlow",
+        "title": "[SAMPLE] Five-bedroom house share",
+        "location": "Harlow, Essex",
+        "listing_type": "hmo",
+        "price_pcm": 650,
+        "bedrooms": 5,
+        "bathrooms": 2,
+        "property_type": "House share",
+        "furnished": "Furnished",
+        "available_from": "Rooms available now",
+        "deposit": "One month's rent",
+        "description": "Sample house share. A well-kept, fully furnished shared house with a modern kitchen, two bathrooms and a private garden, close to the town centre and station. Bills included.\n\nReplace or delete this listing in the admin panel.",
+        "features": [
+            "All bills included",
+            "Fast Wi-Fi",
+            "Weekly cleaner for shared areas",
+            "Fully furnished rooms",
+            "Private rear garden"
+        ],
+        "images": [
+            "assets/img/placeholder/rental-4.jpg",
+            "assets/img/placeholder/rental-2.jpg",
+            "assets/img/placeholder/rental-3.jpg"
+        ],
+        "rooms": [
+            {
+                "name": "Room 1",
+                "details": "Large double, en-suite",
+                "rent_pcm": 750,
+                "available_from": "",
+                "status": "let"
+            },
+            {
+                "name": "Room 2",
+                "details": "Double room",
+                "rent_pcm": 650,
+                "available_from": "Available now",
+                "status": "available"
+            },
+            {
+                "name": "Room 3",
+                "details": "Double room",
+                "rent_pcm": 650,
+                "available_from": "",
+                "status": "let"
+            },
+            {
+                "name": "Room 4",
+                "details": "Double room, garden view",
+                "rent_pcm": 675,
+                "available_from": "Available 1 January",
+                "status": "available"
+            },
+            {
+                "name": "Room 5",
+                "details": "Single room",
+                "rent_pcm": 550,
+                "available_from": "",
+                "status": "let"
+            }
+        ],
+        "links": [
+            {
+                "platform": "SpareRoom",
+                "url": "https://www.spareroom.co.uk/"
+            }
         ],
         "status": "available",
         "published": true
@@ -32,11 +120,26 @@
         "available_from": "1 November",
         "deposit": "£1,326",
         "description": "Sample listing. A modern apartment with an open-plan living space, ideal for a professional tenant.\n\nReplace or delete this listing in the admin panel.",
-        "features": ["Open-plan living and kitchen", "Lift access", "Close to transport links", "Bills not included"],
-        "images": ["assets/img/placeholder/rental-4.jpg", "assets/img/placeholder/rental-2.jpg", "assets/img/placeholder/rental-3.jpg"],
+        "features": [
+            "Open-plan living and kitchen",
+            "Lift access",
+            "Close to transport links",
+            "Bills not included"
+        ],
+        "images": [
+            "assets/img/placeholder/rental-4.jpg",
+            "assets/img/placeholder/rental-2.jpg",
+            "assets/img/placeholder/rental-3.jpg"
+        ],
         "links": [
-            {"platform": "OpenRent", "url": "https://www.openrent.co.uk/"},
-            {"platform": "SpareRoom", "url": "https://www.spareroom.co.uk/"}
+            {
+                "platform": "OpenRent",
+                "url": "https://www.openrent.co.uk/"
+            },
+            {
+                "platform": "SpareRoom",
+                "url": "https://www.spareroom.co.uk/"
+            }
         ],
         "status": "available",
         "published": true
@@ -53,9 +156,21 @@
         "available_from": "Let agreed",
         "deposit": "£2,071",
         "description": "Sample listing showing how a home looks once it has been let. Set the status to \"Let agreed\" in the admin panel, or unpublish it to hide it entirely.",
-        "features": ["Three double bedrooms", "Family bathroom and en-suite", "Garden and driveway"],
-        "images": ["assets/img/placeholder/harlow-1.jpg", "assets/img/placeholder/rental-5.jpg"],
-        "links": [{"platform": "Rightmove", "url": "https://www.rightmove.co.uk/"}],
+        "features": [
+            "Three double bedrooms",
+            "Family bathroom and en-suite",
+            "Garden and driveway"
+        ],
+        "images": [
+            "assets/img/placeholder/harlow-1.jpg",
+            "assets/img/placeholder/rental-5.jpg"
+        ],
+        "links": [
+            {
+                "platform": "Rightmove",
+                "url": "https://www.rightmove.co.uk/"
+            }
+        ],
         "status": "let",
         "published": true
     }

@@ -246,3 +246,48 @@ function json_attr($data): string
 {
     return h(json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
 }
+
+/* ---------- House shares / HMOs ----------
+   A rental with listing_type "hmo" lists its rooms, each with its own rent
+   and status. The listing's own price_pcm and status are kept in step with
+   the rooms (cheapest vacant room; "let" once every room is let), so older
+   versions of the site still show a sensible price and status. */
+
+function is_hmo(array $r): bool { return ($r['listing_type'] ?? '') === 'hmo'; }
+
+/** Rooms of a house share, each normalised to name / details / rent_pcm / available_from / status. */
+function hmo_rooms(array $r): array
+{
+    $rooms = [];
+    foreach ((array) ($r['rooms'] ?? []) as $i => $room) {
+        if (!is_array($room)) continue;
+        $rooms[] = [
+            'name'           => trim((string) ($room['name'] ?? '')) ?: 'Room ' . ($i + 1),
+            'details'        => trim((string) ($room['details'] ?? '')),
+            'rent_pcm'       => max(0, (int) ($room['rent_pcm'] ?? 0)),
+            'available_from' => trim((string) ($room['available_from'] ?? '')),
+            'status'         => ($room['status'] ?? '') === 'let' ? 'let' : 'available',
+        ];
+    }
+    return $rooms;
+}
+
+/** total rooms, vacant rooms, and the lowest rent (of vacant rooms, or of all rooms when fully let). */
+function hmo_summary(array $r): array
+{
+    $rooms = hmo_rooms($r);
+    $vacant = array_values(array_filter($rooms, fn($x) => $x['status'] !== 'let'));
+    $rents = array_filter(array_map(fn($x) => $x['rent_pcm'], $vacant ?: $rooms));
+    return ['total' => count($rooms), 'vacant' => count($vacant), 'from' => $rents ? min($rents) : 0];
+}
+
+/** Keep a house share's headline price and status in step with its rooms. */
+function hmo_sync(array $r): array
+{
+    if (!is_hmo($r)) return $r;
+    $r['rooms'] = hmo_rooms($r);
+    $sum = hmo_summary($r);
+    $r['price_pcm'] = $sum['from'];
+    $r['status'] = $sum['total'] && !$sum['vacant'] ? 'let' : 'available';
+    return $r;
+}

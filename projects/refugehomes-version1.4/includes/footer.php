@@ -71,7 +71,7 @@
 
 <script src="assets/js/main.js?v=5" defer></script>
 <?php if (!empty($withListings)): ?>
-<script src="assets/js/listings.js?v=2" defer></script>
+<script src="assets/js/listings.js?v=3" defer></script>
 <?php endif; ?>
 </body>
 </html>

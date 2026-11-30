@@ -654,6 +654,21 @@ a.tile-link:hover .tile-go .icon { transform: translateX(3px); }
   .svc-body { grid-template-columns: 1fr; }
 }
 
+/* ---------- House share rooms (rental pop-up) ---------- */
+.rooms { display: grid; gap: 8px; margin: 0 0 8px; }
+.room { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 16px; background: var(--card); border-radius: 12px; }
+.room-main { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.room-main strong { font-weight: 700; color: var(--ink); }
+.room-main span { font-size: 14px; color: var(--ink-2); }
+.room-main .room-from { font-size: 13px; color: var(--ink-3); }
+.room-enquire { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--brand); }
+.room-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; }
+.room-rent { font-weight: 800; color: var(--ink); white-space: nowrap; }
+.room-rent small { font-weight: 600; color: var(--ink-3); }
+.room-status { display: inline-block; padding: 4px 11px; border-radius: 99px; font-size: 12px; font-weight: 700; background: #fff; color: var(--brand); white-space: nowrap; }
+.room.is-let { opacity: .75; }
+.room.is-let .room-status { background: var(--ink); color: #fff; }
+
 /* ---------- Phones, tablets & touch screens ---------- */
 a, button { -webkit-tap-highlight-color: rgba(26, 101, 46, .12); }
 .contact-list, .footer-contact { overflow-wrap: anywhere; }

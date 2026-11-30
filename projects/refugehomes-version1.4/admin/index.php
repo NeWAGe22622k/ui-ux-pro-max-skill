@@ -95,7 +95,7 @@ admin_head(LISTS[$list], $list);
     <h1><?= h(LISTS[$list]) ?></h1>
     <p class="hint">
       <?= $isRentals
-          ? 'Homes shown on the Rentals page. Mark a home as “Let agreed” once it is taken, or unpublish it to hide it.'
+          ? 'Homes shown on the Rentals page. Mark a home as “Let agreed” once it is taken, or unpublish it to hide it. For a house share, select a room to switch it between Vacant and Let.'
           : 'Managed properties and before &amp; after refurbishment projects shown on the Our Properties page.' ?>
       Use the arrows to change the order they appear on the site.
     </p>
@@ -119,7 +119,11 @@ admin_head(LISTS[$list], $list);
         <div class="row-main">
           <a class="row-title" href="edit.php?list=<?= $list ?>&amp;id=<?= urlencode($id) ?>"><?= h($it['title'] ?? '(untitled)') ?></a>
           <div class="row-meta">
-            <?php if ($isRentals): ?>
+            <?php if ($isRentals && is_hmo($it)): $sum = hmo_summary($it); ?>
+              <span>From <?= h(money($sum['from'])) ?> pcm</span>
+              <span class="badge">House share</span>
+              <span class="badge <?= $sum['vacant'] ? 'badge-green' : 'badge-dark' ?>"><?= $sum['vacant'] ? $sum['vacant'] . ' of ' . $sum['total'] . ' rooms vacant' : 'Fully let' ?></span>
+            <?php elseif ($isRentals): ?>
               <span><?= h(money($it['price_pcm'] ?? 0)) ?> pcm</span>
               <span class="badge <?= ($it['status'] ?? '') === 'let' ? 'badge-dark' : 'badge-green' ?>"><?= ($it['status'] ?? '') === 'let' ? 'Let agreed' : 'Available' ?></span>
             <?php else: ?>
@@ -128,18 +132,30 @@ admin_head(LISTS[$list], $list);
             <span><?= h($it['location'] ?? '') ?></span>
             <?php if (empty($it['published'])): ?><span class="badge badge-muted">Hidden</span><?php endif; ?>
           </div>
+          <?php if ($isRentals && is_hmo($it) && hmo_rooms($it)): ?>
+            <form method="post" action="action.php" class="room-chips" aria-label="Rooms: select a room to switch it between vacant and let">
+              <?= csrf_field() ?><input type="hidden" name="list" value="<?= $list ?>"><input type="hidden" name="id" value="<?= h($id) ?>"><input type="hidden" name="do" value="room">
+              <?php foreach (hmo_rooms($it) as $k => $room): $let = $room['status'] === 'let'; ?>
+                <button class="chip <?= $let ? 'chip-let' : 'chip-vacant' ?>" name="room" value="<?= $k ?>" title="Mark <?= h($room['name']) ?> as <?= $let ? 'vacant' : 'let' ?>"><?= h($room['name']) ?> · <?= $let ? 'Let' : 'Vacant' ?></button>
+              <?php endforeach; ?>
+            </form>
+          <?php endif; ?>
         </div>
         <div class="row-actions">
           <form method="post" action="action.php">
             <?= csrf_field() ?><input type="hidden" name="list" value="<?= $list ?>"><input type="hidden" name="id" value="<?= h($id) ?>">
             <button class="icon" name="do" value="up" title="Move up" aria-label="Move up"<?= $i === 0 ? ' disabled' : '' ?>>↑</button>
             <button class="icon" name="do" value="down" title="Move down" aria-label="Move down"<?= $i === count($items) - 1 ? ' disabled' : '' ?>>↓</button>
-            <?php if ($isRentals): ?>
+            <?php if ($isRentals && !is_hmo($it)): ?>
               <button class="btn btn-sm" name="do" value="status"><?= ($it['status'] ?? '') === 'let' ? 'Mark available' : 'Mark let' ?></button>
             <?php endif; ?>
             <button class="btn btn-sm" name="do" value="publish"><?= empty($it['published']) ? 'Publish' : 'Hide' ?></button>
           </form>
           <a class="btn btn-sm" href="edit.php?list=<?= $list ?>&amp;id=<?= urlencode($id) ?>">Edit</a>
+          <form method="post" action="action.php">
+            <?= csrf_field() ?><input type="hidden" name="list" value="<?= $list ?>"><input type="hidden" name="id" value="<?= h($id) ?>">
+            <button class="btn btn-sm" name="do" value="duplicate" title="Make a hidden copy of this listing to edit">Duplicate</button>
+          </form>
           <form method="post" action="action.php" data-confirm="Delete “<?= h($it['title'] ?? '') ?>”? This cannot be undone.">
             <?= csrf_field() ?><input type="hidden" name="list" value="<?= $list ?>"><input type="hidden" name="id" value="<?= h($id) ?>">
             <button class="btn btn-sm btn-danger" name="do" value="delete">Delete</button>

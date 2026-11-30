@@ -146,3 +146,24 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
   .mobile-save .btn { min-height: 52px; font-size: 16px; }
   .editor-side [data-save] { display: none; }  /* the pinned bottom button replaces it */
 }
+
+/* House share rooms (edit form) */
+.room-head, .room-row { display: grid; grid-template-columns: 110px minmax(0, 1fr) 110px 140px 100px 34px; gap: 8px; align-items: center; }
+.room-head { font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.rooms { display: grid; gap: 8px; }
+@media (max-width: 760px) {
+  .room-head { display: none; }
+  .room-row { grid-template-columns: 1fr 1fr 34px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+  .room-row input[name^=room_details] { grid-column: 1 / 3; grid-row: 2; }
+  .room-row input[name^=room_rent] { grid-column: 1; grid-row: 3; }
+  .room-row input[name^=room_from] { grid-column: 2; grid-row: 3; }
+  .room-row select { grid-column: 1 / 3; grid-row: 4; }
+  .room-row [data-room-remove] { grid-column: 3; grid-row: 1; }
+}
+
+/* House share rooms (dashboard): select a room to switch it between vacant and let */
+.room-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.chip { min-height: 32px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: #fff; font: 500 13px/1 inherit; font-family: inherit; cursor: pointer; }
+.chip-vacant { border-color: #c5d8ca; background: var(--brand-tint); color: var(--brand); }
+.chip-let { border-color: var(--ink); background: var(--ink); color: #fff; }
+.chip:hover { box-shadow: 0 0 0 2px rgba(26,101,46,.2); }

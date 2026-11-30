@@ -108,6 +108,28 @@
     });
   });
 
+  /* ---------- House share rooms ---------- */
+  var rooms = document.querySelector('[data-rooms]');
+  var addRoom = document.querySelector('[data-room-add]');
+  if (rooms && addRoom) {
+    addRoom.addEventListener('click', function () {
+      var rows = $$('[data-room-row]', rooms);
+      var row = rows[rows.length - 1].cloneNode(true);
+      $$('input', row).forEach(function (i) { i.value = ''; });
+      row.querySelector('select').value = 'available';
+      row.querySelector('input').value = 'Room ' + (rows.length + 1);
+      rooms.appendChild(row);
+      row.querySelectorAll('input')[1].focus();
+    });
+    rooms.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-room-remove]');
+      if (!b) return;
+      var rows = $$('[data-room-row]', rooms);
+      if (rows.length > 1) b.closest('[data-room-row]').remove();
+      else $$('input', rows[0]).forEach(function (i, n) { i.value = n === 0 ? 'Room 1' : ''; });
+    });
+  }
+
   /* ---------- Links ---------- */
   var links = document.querySelector('[data-links]');
   var addLink = document.querySelector('[data-link-add]');

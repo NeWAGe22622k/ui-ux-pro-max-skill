@@ -16,7 +16,7 @@ if ($id !== '' && $index === null) {
 $blank = $isRentals
     ? ['id' => '', 'title' => '', 'location' => '', 'price_pcm' => '', 'bedrooms' => '', 'bathrooms' => '', 'property_type' => '',
        'furnished' => '', 'available_from' => 'Available now', 'deposit' => '', 'description' => '', 'features' => [],
-       'images' => [], 'links' => [], 'status' => 'available', 'published' => true]
+       'images' => [], 'links' => [], 'status' => 'available', 'published' => true, 'listing_type' => 'whole', 'rooms' => []]
     : ['id' => '', 'type' => 'managed', 'title' => '', 'location' => '', 'summary' => '',
        'images' => [], 'before' => [], 'after' => [], 'published' => true];
 $item = $index !== null ? array_merge($blank, $items[$index]) : $blank;
@@ -60,6 +60,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $links[] = ['platform' => mb_substr(trim((string) $platform), 0, 40) ?: 'View listing', 'url' => $url];
         }
         $item['links'] = $links;
+
+        // Whole property, or a house share / HMO whose rooms are let separately
+        $item['listing_type'] = ($_POST['listing_type'] ?? '') === 'hmo' ? 'hmo' : 'whole';
+        if ($item['listing_type'] === 'hmo') {
+            $rooms = [];
+            foreach ((array) ($_POST['room_name'] ?? []) as $k => $name) {
+                $room = [
+                    'name'           => mb_substr(trim((string) $name), 0, 60),
+                    'details'        => mb_substr(trim((string) ($_POST['room_details'][$k] ?? '')), 0, 120),
+                    'rent_pcm'       => max(0, (int) preg_replace('/[^0-9]/', '', (string) ($_POST['room_rent'][$k] ?? ''))),
+                    'available_from' => mb_substr(trim((string) ($_POST['room_from'][$k] ?? '')), 0, 60),
+                    'status'         => ($_POST['room_status'][$k] ?? '') === 'let' ? 'let' : 'available',
+                ];
+                if ($room['details'] === '' && !$room['rent_pcm'] && $room['status'] !== 'let' && ($room['name'] === '' || preg_match('/^Room \d+$/', $room['name']))) continue; // untouched blank row
+                $rooms[] = $room;
+            }
+            $item['rooms'] = $rooms;
+            if (!$rooms) $errors[] = 'A house share needs at least one room. Add the rooms and their rents under “Rooms”.';
+            $item = hmo_sync($item); // price = cheapest vacant room; status = let once every room is let
+            if (!$item['bedrooms']) $item['bedrooms'] = count($rooms);
+        }
     } else {
         $item['type'] = ($_POST['type'] ?? '') === 'flip' ? 'flip' : 'managed';
         $item['summary'] = $str('summary', 600);
@@ -141,20 +162,25 @@ function photo_group(string $key, string $label, array $paths, string $help = ''
           <label><input type="radio" name="type" value="managed" data-type-switch<?= $item['type'] !== 'flip' ? ' checked' : '' ?>> <span><strong>Managed property</strong><small>A property in our care, with a photo gallery</small></span></label>
           <label><input type="radio" name="type" value="flip" data-type-switch<?= $item['type'] === 'flip' ? ' checked' : '' ?>> <span><strong>Before &amp; after</strong><small>A refurbishment / flip project</small></span></label>
         </div>
+      <?php else: ?>
+        <div class="choice" role="radiogroup" aria-label="Listing type">
+          <label><input type="radio" name="listing_type" value="whole" data-type-switch<?= ($item['listing_type'] ?? '') !== 'hmo' ? ' checked' : '' ?>> <span><strong>Whole property</strong><small>Let as one home, with one rent</small></span></label>
+          <label><input type="radio" name="listing_type" value="hmo" data-type-switch<?= ($item['listing_type'] ?? '') === 'hmo' ? ' checked' : '' ?>> <span><strong>House share / HMO</strong><small>Rooms let separately, each with its own rent and status</small></span></label>
+        </div>
       <?php endif; ?>
       <label><span>Title <span class="req">*</span></span><input type="text" name="title" required maxlength="140" value="<?= h($item['title']) ?>" placeholder="<?= $isRentals ? 'e.g. Two-bedroom terraced house' : 'e.g. Family home refurbishment' ?>"></label>
       <label>Location<input type="text" name="location" maxlength="140" value="<?= h($item['location']) ?>" placeholder="e.g. Harlow, Essex"></label>
 
       <?php if ($isRentals): ?>
         <div class="cols-3">
-          <label>Rent (£ per month)<input type="number" name="price_pcm" min="0" step="1" inputmode="numeric" value="<?= h((string) $item['price_pcm']) ?>"></label>
+          <label data-for-type="whole">Rent (£ per month)<input type="number" name="price_pcm" min="0" step="1" inputmode="numeric" value="<?= h((string) $item['price_pcm']) ?>"></label>
           <label>Bedrooms<input type="number" name="bedrooms" min="0" max="20" value="<?= h((string) $item['bedrooms']) ?>"></label>
           <label>Bathrooms<input type="number" name="bathrooms" min="0" max="20" value="<?= h((string) $item['bathrooms']) ?>"></label>
         </div>
         <div class="cols-2">
           <label>Property type
             <input type="text" name="property_type" list="types" value="<?= h($item['property_type']) ?>" placeholder="House, Flat…">
-            <datalist id="types"><option>House</option><option>Flat</option><option>Apartment</option><option>Maisonette</option><option>Bungalow</option><option>Studio</option><option>Room</option></datalist>
+            <datalist id="types"><option>House</option><option>Flat</option><option>Apartment</option><option>Maisonette</option><option>Bungalow</option><option>Studio</option><option>Room</option><option>House share</option><option>HMO</option></datalist>
           </label>
           <label>Furnishing
             <select name="furnished">
@@ -172,6 +198,31 @@ function photo_group(string $key, string $label, array $paths, string $help = ''
         <label>Short description<textarea name="summary" rows="3" maxlength="600" placeholder="One or two sentences shown on the card and in the gallery."><?= h($item['summary']) ?></textarea></label>
       <?php endif; ?>
     </section>
+
+    <?php if ($isRentals): ?>
+      <section class="panel" data-for-type="hmo">
+        <h2>Rooms</h2>
+        <p class="hint">Add each room with its rent. Set a room to <strong>Let</strong> once it is taken: the website shows which rooms are still vacant, and the listing’s price shows “from” the cheapest vacant room. You can also switch rooms between Vacant and Let straight from the Rentals list.</p>
+        <div class="room-head" aria-hidden="true"><span>Room</span><span>Details</span><span>Rent (£ pcm)</span><span>Available from</span><span>Status</span><span></span></div>
+        <div class="rooms" data-rooms>
+          <?php $rooms = hmo_rooms($item) ?: [['name' => 'Room 1', 'details' => '', 'rent_pcm' => 0, 'available_from' => '', 'status' => 'available']]; ?>
+          <?php foreach ($rooms as $room): ?>
+            <div class="room-row" data-room-row>
+              <input type="text" name="room_name[]" maxlength="60" value="<?= h($room['name']) ?>" placeholder="Room 1" aria-label="Room name">
+              <input type="text" name="room_details[]" maxlength="120" value="<?= h($room['details']) ?>" placeholder="e.g. Double room, en-suite" aria-label="Room details">
+              <input type="number" name="room_rent[]" min="0" step="1" inputmode="numeric" value="<?= $room['rent_pcm'] ? (int) $room['rent_pcm'] : '' ?>" placeholder="e.g. 650" aria-label="Rent per month">
+              <input type="text" name="room_from[]" maxlength="60" value="<?= h($room['available_from']) ?>" placeholder="Available now" aria-label="Available from">
+              <select name="room_status[]" aria-label="Status">
+                <option value="available"<?= $room['status'] !== 'let' ? ' selected' : '' ?>>Vacant</option>
+                <option value="let"<?= $room['status'] === 'let' ? ' selected' : '' ?>>Let</option>
+              </select>
+              <button type="button" class="icon" data-room-remove aria-label="Remove room">×</button>
+            </div>
+          <?php endforeach; ?>
+        </div>
+        <button type="button" class="btn btn-sm" data-room-add>+ Add room</button>
+      </section>
+    <?php endif; ?>
 
     <section class="panel">
       <h2>Photos</h2>
@@ -212,7 +263,8 @@ function photo_group(string $key, string $label, array $paths, string $help = ''
       <h2>Visibility</h2>
       <label class="check"><input type="checkbox" name="published" value="1"<?= $item['published'] ? ' checked' : '' ?>> Show on the website</label>
       <?php if ($isRentals): ?>
-        <fieldset class="radio-list">
+        <p class="hint" data-for-type="hmo">Status follows the rooms: the listing shows as “Fully let” once every room is let.</p>
+        <fieldset class="radio-list" data-for-type="whole">
           <legend>Status</legend>
           <label class="check"><input type="radio" name="status" value="available"<?= $item['status'] !== 'let' ? ' checked' : '' ?>> Available</label>
           <label class="check"><input type="radio" name="status" value="let"<?= $item['status'] === 'let' ? ' checked' : '' ?>> Let agreed</label>

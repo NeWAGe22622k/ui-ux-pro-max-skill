@@ -17,6 +17,7 @@ if ($i === null) {
 
 $title = $items[$i]['title'] ?? 'Item';
 $removed = [];
+$redirect = 'index.php?list=' . $list;
 
 switch ($do) {
     case 'up':
@@ -30,7 +31,35 @@ switch ($do) {
         $items[$i]['published'] = empty($items[$i]['published']);
         flash($title . ($items[$i]['published'] ? ' is now visible on the site.' : ' is now hidden from the site.'));
         break;
+    case 'duplicate':
+        // A copy placed straight after the original, hidden until it is checked and published.
+        // Photos are shared: a photo is only deleted once no listing uses it any more.
+        $copy = $items[$i];
+        $copy['id'] = make_id($title);
+        $copy['title'] = mb_substr($title . ' (copy)', 0, 140);
+        $copy['published'] = false;
+        array_splice($items, $i + 1, 0, [$copy]);
+        $redirect = 'edit.php?list=' . $list . '&id=' . urlencode($copy['id']);
+        flash('Copy created. It is hidden from the website: change the title and details, then tick “Show on the website” and save.');
+        break;
+    case 'room':
+        $items[$i]['rooms'] = hmo_rooms($items[$i]);
+        $k = (int) ($_POST['room'] ?? -1);
+        if (!is_hmo($items[$i]) || !isset($items[$i]['rooms'][$k])) {
+            flash('That room no longer exists.', 'error');
+            break;
+        }
+        $room = &$items[$i]['rooms'][$k];
+        $room['status'] = $room['status'] === 'let' ? 'available' : 'let';
+        flash($room['name'] . ' at ' . $title . ' marked as ' . ($room['status'] === 'let' ? 'let.' : 'vacant.'));
+        unset($room);
+        $items[$i] = hmo_sync($items[$i]);
+        break;
     case 'status':
+        if (is_hmo($items[$i])) {
+            flash('This is a house share: mark individual rooms as let or vacant instead.', 'error');
+            break;
+        }
         $items[$i]['status'] = ($items[$i]['status'] ?? '') === 'let' ? 'available' : 'let';
         flash($title . ' marked as ' . ($items[$i]['status'] === 'let' ? 'let agreed.' : 'available.'));
         break;
@@ -50,4 +79,4 @@ if (!save_json($list, array_values($items))) {
     remove_unused($removed);
 }
 
-header('Location: index.php?list=' . $list);
+header('Location: ' . $redirect);

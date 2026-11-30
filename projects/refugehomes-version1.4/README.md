@@ -43,6 +43,8 @@ Go to **`https://yourdomain/admin`** and log in.
   - Fill in the rent, bedrooms, description and features (one per line), and upload photos.
   - Under **Where it is advertised**, paste the link for each portal the home is listed on.
   - When a home is taken, click **Mark let**. It stays on the site with a *Let agreed* label. Click **Hide** to remove it from the site completely.
+  - **House share / HMO:** at the top of the form choose **House share / HMO**, then list each room under **Rooms** with its rent and status (Vacant or Let). The website shows which rooms are vacant, and the price reads “from” the cheapest vacant room. To update a room quickly, click its button (e.g. *Room 2 · Vacant*) in the Rentals list to switch it between Vacant and Let. The listing shows as *Fully let* once every room is let.
+- **Duplicate** (on any property or rental) makes a hidden copy straight after the original and opens it, so you can change the title and details before publishing it. Photos are shared with the original and are only deleted when no listing uses them.
 - Use **↑ / ↓** to change the order things appear in on the website.
 - **Hide / Publish** lets you prepare a listing before it goes live.
 - **Site details** is where you change the phone numbers, email, address, opening hours and social media links.

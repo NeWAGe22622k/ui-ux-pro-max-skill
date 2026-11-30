@@ -149,19 +149,38 @@
     var openRental = function (r) {
       $('[data-r-title]', rModal).textContent = r.title;
       $('[data-r-location]', rModal).textContent = r.location;
-      $('[data-r-price]', rModal).innerHTML = esc(r.price) + ' <span>pcm</span>';
+      $('[data-r-price]', rModal).innerHTML = (r.hmo ? '<span>from</span> ' : '') + esc(r.price) + ' <span>pcm</span>';
       var st = $('[data-r-status]', rModal);
-      st.textContent = r.status === 'let' ? 'Let agreed' : 'Available';
+      st.textContent = r.hmo
+        ? (r.vacant ? r.vacant + ' of ' + r.total + ' rooms available' : 'Fully let')
+        : (r.status === 'let' ? 'Let agreed' : 'Available');
       st.className = 'status ' + (r.status === 'let' ? 'status-let' : 'status-available');
 
       var spec = [
-        ['Bedrooms', r.bedrooms || ''], ['Bathrooms', r.bathrooms || ''],
+        r.hmo ? ['Rooms', r.total || ''] : ['Bedrooms', r.bedrooms || ''], ['Bathrooms', r.bathrooms || ''],
         ['Property type', r.property_type], ['Furnishing', r.furnished],
         ['Available', r.available_from], ['Deposit', r.deposit]
       ].filter(function (s) { return s[1] !== '' && s[1] != null; });
       $('[data-r-spec]', rModal).innerHTML = spec.map(function (s) {
         return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>';
       }).join('');
+
+      // House share: each room with its rent and whether it is still vacant
+      var rw = $('[data-r-rooms-wrap]', rModal);
+      if (rw) {
+        rw.hidden = !r.hmo;
+        $('[data-r-rooms]', rModal).innerHTML = (r.rooms || []).map(function (rm) {
+          var taken = rm.status === 'let';
+          return '<li class="room ' + (taken ? 'is-let' : 'is-vacant') + '">' +
+            '<div class="room-main"><strong>' + esc(rm.name) + '</strong>' +
+              (rm.details ? '<span>' + esc(rm.details) + '</span>' : '') +
+              (!taken && rm.available_from ? '<span class="room-from">' + esc(rm.available_from) + '</span>' : '') +
+              (!taken ? '<a class="room-enquire" href="contact.php?enquiry=' + encodeURIComponent(rm.name + ' – ' + r.title + ' – ' + r.location) + '">Enquire about this room</a>' : '') +
+            '</div>' +
+            '<div class="room-side">' + (rm.rent ? '<span class="room-rent">' + esc(rm.rent) + ' <small>pcm</small></span>' : '') +
+              '<span class="room-status">' + (taken ? 'Let' : 'Vacant') + '</span></div></li>';
+        }).join('');
+      }
 
       $('[data-r-desc]', rModal).innerHTML = String(r.description || '').split(/\n{2,}/).filter(Boolean).map(function (p) {
         return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>';

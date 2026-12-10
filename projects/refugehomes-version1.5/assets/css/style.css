@@ -742,24 +742,31 @@ a, button { -webkit-tap-highlight-color: rgba(26, 101, 46, .12); }
       the homepage headline and photo are sized by the screen's height as
       well as its width, so the photo is no longer cut off by the bottom of
       the screen.
-   2. Large monitors: the page uses more of the width and the text grows a
-      little, instead of sitting in a narrow strip down the middle. */
+   2. Wider screens (1280px and up): the page stretches to fill the screen,
+      keeping a margin of about 4.5% each side, instead of stopping at a
+      fixed width and leaving empty bands down both sides. On large monitors
+      the text grows a little as well. */
+@media (min-width: 901px) {
+  .hero { padding-top: clamp(32px, min(6vw, 7vh), 88px); }
+  /* the photo keeps its shape, but is never taller than the screen allows */
+  .hero-media img { max-height: max(340px, calc(100svh - 220px)); }
+}
+@media (min-width: 1280px) {
+  :root { --container: 2400px; --gutter: clamp(48px, 4.5vw, 120px); }
+  .hero-bar { max-width: 87%; }
+}
 @media (min-width: 1680px) {
-  :root { --container: 1360px; }
   html { font-size: 106.25%; }
   body { font-size: 17px; }
   .btn { font-size: 16px; }
   .primary-nav a { font-size: 16px; }
-  .hero-bar { max-width: 1180px; }
 }
 @media (min-width: 2200px) {
-  :root { --container: 1520px; }
   html { font-size: 118.75%; }
   body { font-size: 18px; }
   .btn { font-size: 17px; min-height: 58px; padding: 0 32px; }
   .btn-sm { font-size: 15px; min-height: 46px; }
   .primary-nav a { font-size: 17px; }
   .brand img { height: 54px; }
-  .hero-bar { max-width: 1320px; }
   .stat-label, .card-location, .facts { font-size: 16px; }
 }

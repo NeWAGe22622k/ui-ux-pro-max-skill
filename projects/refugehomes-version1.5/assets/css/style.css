@@ -736,3 +736,30 @@ a, button { -webkit-tap-highlight-color: rgba(26, 101, 46, .12); }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Laptops and monitors of every size ----------
+   1. Shorter screens (most laptops, and monitors set to 125-150% scaling):
+      the homepage headline and photo are sized by the screen's height as
+      well as its width, so the photo is no longer cut off by the bottom of
+      the screen.
+   2. Large monitors: the page uses more of the width and the text grows a
+      little, instead of sitting in a narrow strip down the middle. */
+@media (min-width: 1680px) {
+  :root { --container: 1360px; }
+  html { font-size: 106.25%; }
+  body { font-size: 17px; }
+  .btn { font-size: 16px; }
+  .primary-nav a { font-size: 16px; }
+  .hero-bar { max-width: 1180px; }
+}
+@media (min-width: 2200px) {
+  :root { --container: 1520px; }
+  html { font-size: 118.75%; }
+  body { font-size: 18px; }
+  .btn { font-size: 17px; min-height: 58px; padding: 0 32px; }
+  .btn-sm { font-size: 15px; min-height: 46px; }
+  .primary-nav a { font-size: 17px; }
+  .brand img { height: 54px; }
+  .hero-bar { max-width: 1320px; }
+  .stat-label, .card-location, .facts { font-size: 16px; }
+}

@@ -527,6 +527,12 @@ a.tile-link:hover .tile-go .icon { transform: translateX(3px); }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 24px 0 32px; border-top: 1px solid rgba(30,28,25,.12); font-size: 14px; }
 .footer-bottom p { margin: 0; }
 .footer-bottom ul { display: flex; gap: 24px; }
+
+/* Property Redress Scheme membership, between the footer columns and the copyright line */
+.footer-accred { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding: 24px 0; border-top: 1px solid rgba(30,28,25,.12); }
+.site-footer a.accred-badge { display: inline-flex; align-items: center; padding: 10px 14px; background: #fff; border: 1px solid rgba(30,28,25,.1); border-radius: 12px; }
+.accred-badge img { display: block; height: 44px; width: auto; }
+.footer-accred p { margin: 0; font-size: 15px; max-width: 46ch; color: var(--ink); }
 @media (max-width: 1000px) { .footer-top { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .footer-top { grid-template-columns: 1fr; gap: 36px; } }
 

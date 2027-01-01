@@ -83,8 +83,8 @@ require __DIR__ . '/includes/header.php';
       <?php
       $team = [
           ['Abraham', 'Operations &amp; Systems', 'founder-1'],
-          ['Ekene Okoye', 'Property Expert', 'founder-2'],
-          ['Tochukwu Okoye', 'Investment Expert', 'founder-3'],
+          ['Ekene', 'Property Expert', 'founder-2'],
+          ['Tochi', 'Investment Expert', 'founder-3'],
       ];
       foreach ($team as [$name, $role, $img]): ?>
         <article class="person reveal">

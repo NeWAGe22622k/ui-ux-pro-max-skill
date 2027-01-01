@@ -48,6 +48,14 @@
       </div>
     </div>
 
+    <div class="footer-accred">
+      <a class="accred-badge" href="https://www.theprs.co.uk/" target="_blank" rel="noopener">
+        <img <?= img_attrs('assets/img/prs-logo.jpg', '160px') ?> width="4688" height="1328" alt="Property Redress Scheme" loading="lazy">
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+      <p><?= h($s['company']) ?> is a member of the Property Redress Scheme.</p>
+    </div>
+
     <div class="footer-bottom">
       <p>&copy; <span data-year><?= date('Y') ?></span> <?= h($s['company']) ?>. All rights reserved.</p>
       <ul>

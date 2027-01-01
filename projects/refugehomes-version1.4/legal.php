@@ -12,7 +12,7 @@ require __DIR__ . '/includes/header.php';
   <div class="container">
     <p class="eyebrow">Legal</p>
     <h1 class="h1">Privacy, terms &amp; cookies</h1>
-    <p class="lead">[PLACEHOLDER] These notices are a starting point only. Please have them reviewed and replaced with your own policies before launch.</p>
+    <p class="lead">How we look after your information, the terms for using this website, and how we use cookies.</p>
   </div>
 </section>
 
@@ -29,11 +29,11 @@ require __DIR__ . '/includes/header.php';
           <dt>Data</dt>
           <dd>collectively all information that you submit to Refuge Homes Ltd via the Website. This definition incorporates, where applicable, the definitions provided in the Data Protection Laws;</dd>
           <dt>Data Protection Laws</dt>
-          <dd>any applicable law relating to the processing of personal Data, including but not limited to the Directive 96/46/EC (Data Protection Directive) or the GDPR, and any national implementing laws, regulations and secondary legislation, for as long as the GDPR is effective in the UK;</dd>
+          <dd>any applicable law relating to the processing of personal Data, including but not limited to the Directive 95/46/EC (Data Protection Directive) or the GDPR, and any national implementing laws, regulations and secondary legislation, for as long as the GDPR is effective in the UK;</dd>
           <dt>GDPR</dt>
           <dd>the General Data Protection Regulation (EU) 2016/679;</dd>
           <dt>Refuge Homes Ltd, we or us</dt>
-          <dd>Refuge Homes Ltd, a company incorporated in England and Wales with registered number 11995781 whose registered office is at 40 Canons Brook, Harlow, Essex, cm19 4ef;</dd>
+          <dd>Refuge Homes Ltd, a company incorporated in England and Wales with registered number 11995781 whose registered office is at 40 Canons Brook, Harlow, Essex, CM19 4EF;</dd>
           <dt>User or you</dt>
           <dd>any third party that accesses the Website and is not either (i) employed by Refuge Homes Ltd and acting in the course of their employment or (ii) engaged as a consultant or otherwise providing services to Refuge Homes Ltd and accessing the Website in connection with the provision of such services; and</dd>
           <dt>Website</dt>
@@ -140,9 +140,8 @@ require __DIR__ . '/includes/header.php';
     <ol class="clauses" start="13">
       <li>We will use technical and organisational measures to safeguard your Data, for example:
         <ol>
-          <li>access to your account is controlled by a password and a user name that is unique to you.</li>
           <li>we store your Data on secure servers.</li>
-          <li>payment details are encrypted using SSL technology (typically you will see a lock icon or green address bar (or both) in your browser when we use this technology.</li>
+          <li>information you send us through the Website is encrypted using SSL technology (typically you will see a lock icon in your browser when we use this technology).</li>
         </ol>
       </li>
       <li>Technical and organisational measures include measures to deal with any suspected data breach. If you suspect any misuse or loss or unauthorised access to your Data, please let us know immediately by contacting us via this e-mail address: <a href="mailto:admin@refugehomesuk.com">admin@refugehomesuk.com</a>.</li>
@@ -208,7 +207,7 @@ require __DIR__ . '/includes/header.php';
 
     <h2 id="terms">Terms of use</h2>
     <p>The information on this website is provided for general guidance and does not form part of any offer or contract. Property details, prices and availability may change without notice. Photos may be illustrative.</p>
-    <p>[PLACEHOLDER] Add your company registration number, registered office and any redress scheme or client money protection memberships.</p>
+    <p>Refuge Homes Ltd is a company incorporated in England and Wales with registered number 11995781, whose registered office is at 40 Canons Brook, Harlow, Essex, CM19 4EF. We are a member of the Property Redress Scheme.</p>
 
     <h2 id="cookies">Cookies</h2>
     <p>This website does not use advertising or tracking cookies. A single essential cookie may be set when you send the contact form, to prevent spam. Embedded Google Maps may set its own cookies, governed by Google's privacy policy.</p>

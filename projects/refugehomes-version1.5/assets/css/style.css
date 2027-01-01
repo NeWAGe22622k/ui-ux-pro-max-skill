@@ -509,6 +509,22 @@ a.tile-link:hover .tile-go .icon { transform: translateX(3px); }
 .legal h2 { font-size: 1.6rem; font-weight: 800; margin: 52px 0 16px; }
 .legal p, .legal li { color: var(--ink-2); }
 .legal ul { list-style: disc; padding-left: 20px; margin-bottom: 1em; }
+/* Privacy policy: numbered clauses, lettered sub-points and the definitions list */
+.legal h3 { font-size: 1.2rem; font-weight: 600; color: var(--ink); margin: 40px 0 12px; }
+.legal ol { list-style: decimal; padding-left: 28px; margin: 0 0 1em; }
+.legal ol ol { list-style: lower-alpha; padding-left: 24px; margin: 10px 0 0; }
+.legal ol li { margin-bottom: 10px; }
+.legal li > p { margin: 10px 0 0; }
+.legal-defs { display: grid; grid-template-columns: 11rem 1fr; margin: 14px 0 6px; border-top: 1px solid var(--line); }
+.legal-defs dt, .legal-defs dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.legal-defs dt { padding-right: 16px; font-weight: 600; color: var(--ink); }
+.legal-defs dd { color: var(--ink-2); }
+.legal .legal-date { font-weight: 600; color: var(--ink); }
+@media (max-width: 560px) {
+  .legal ol { padding-left: 22px; }
+  .legal-defs { grid-template-columns: 1fr; }
+  .legal-defs dt { padding-bottom: 0; border-bottom: 0; }
+}
 
 /* ---------- Footer: tinted, like the cards ---------- */
 .site-footer { background: var(--card); color: var(--ink-2); font-size: 15px; font-weight: 600; }

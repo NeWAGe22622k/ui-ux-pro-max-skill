@@ -575,7 +575,7 @@ a.tile-link:hover .tile-go .icon { transform: translateX(2px); }
 .site-footer a.accred-badge { display: inline-flex; align-items: center; padding: 10px 14px; background: #fff; border-radius: 10px; }
 .site-footer a.accred-badge:hover { text-decoration: none; }
 .accred-badge img { display: block; height: 44px; width: auto; }
-.footer-accred p { margin: 0; font-size: 14px; max-width: 46ch; }
+.footer-accred p { margin: 0; font-size: 12px; line-height: 1.5; max-width: 52ch; }
 .footer-bottom a { color: rgba(255,255,255,.6); }
 @media (max-width: 1000px) { .footer-top { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .footer-top { grid-template-columns: 1fr; gap: 28px; } .site-footer { border-radius: 18px; } }
